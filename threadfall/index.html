@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threadfall · Semester-long simulations, woven from your own story</title>
+  <meta name="description" content="Threadfall lets teaching staff plan a branching, semester-long simulation on a timeline, without code. AI writes the weekly documents, characters and decisions; students play in teams and are marked on their reasoning and reflection.">
+  <meta property="og:title" content="Threadfall · Semester-long simulations, woven from your own story">
+  <meta property="og:description" content="Plan a branching simulation on a timeline. AI fills in the documents, characters and decisions. Students play week by week and reflect.">
+  <meta property="og:url" content="https://thomasbierly.com/threadfall/">
+  <meta property="og:image" content="https://thomasbierly.com/threadfall/img/timeline.webp">
+  <link rel="canonical" href="https://thomasbierly.com/threadfall/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5efe4'/%3E%3Cpath d='M8 4v24M16 4v24M24 4v24' stroke='%232f3e6e' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M4 11h24M4 21h24' stroke='%23a63d40' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --linen: #f5efe4; --linen-2: #ede4d3; --card: #fbf8f2; --ink: #2b2620; --ink-2: #5d554a; --ink-3: #8a8072;
+      --rule: rgba(43,38,32,.12);
+      --indigo: #2f3e6e; --madder: #a63d40; --ochre: #d39a2c; --teal: #2a7f7a; --plum: #6b3f69; --sage: #8aa17a;
+      --accent: var(--madder);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --linen: #1d1a16; --linen-2: #25211c; --card: #2a2620; --ink: #f1ebe0; --ink-2: #cbc2b4; --ink-3: #9d9486; --rule: rgba(241,235,224,.14); --indigo: #8fa0d8; --madder: #e07a74; --ochre: #e7b85a; --teal: #6cc0b8; --plum: #c296c0; --accent: #e9908a; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--linen); color: var(--ink); font: 400 17px/1.65 Inter, system-ui, sans-serif;
+      background-image: radial-gradient(rgba(43,38,32,.035) 1px, transparent 1px); background-size: 4px 4px; }
+    a { color: var(--accent); }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem 1rem; z-index: 99; }
+
+    /* header */
+    .head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--linen) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .head .wrap { display: flex; align-items: center; gap: 1.4rem; padding-top: .8rem; padding-bottom: .8rem; }
+    .mark { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
+    .mark svg { width: 30px; height: 30px; }
+    .mark b { font: 600 1.3rem/1 Fraunces, Georgia, serif; letter-spacing: .01em; }
+    .mark small { color: var(--ink-3); font-size: .78rem; }
+    .nav { display: flex; gap: 1.3rem; margin-left: auto; font-size: .93rem; }
+    .nav a { color: var(--ink-2); text-decoration: none; }
+    .nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+    .btn { display: inline-block; padding: .7rem 1.25rem; border-radius: 999px; background: var(--ink); color: var(--linen); text-decoration: none; font-weight: 600; font-size: .95rem; border: 2px solid var(--ink); white-space: nowrap; cursor: pointer; font-family: inherit; }
+    .btn:hover { background: var(--madder); border-color: var(--madder); color: #fff; }
+    .btn.line { background: transparent; color: var(--ink); }
+    .btn.line:hover { background: var(--ink); color: var(--linen); }
+    @media (max-width: 820px) { .nav { display: none; } .mark small { display: none; } .head .btn { margin-left: auto; padding: .55rem 1rem; font-size: .88rem; } }
+    :focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+
+    /* hero */
+    .hero { position: relative; overflow: hidden; }
+    .hero .wrap { display: grid; gap: 2rem; align-items: center; padding-top: 4.5rem; padding-bottom: 4rem; }
+    @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; padding-top: 6rem; padding-bottom: 5rem; } }
+    .status { display: inline-flex; align-items: center; gap: .55rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--rule); background: var(--card); padding: .35rem .85rem; border-radius: 999px; }
+    .status i { width: 9px; height: 9px; border-radius: 50%; background: var(--ochre); }
+    .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.02; margin: 1.1rem 0 1.2rem; }
+    .hero h1 em { font-style: italic; color: var(--madder); }
+    .hero .lead { font-size: clamp(1.08rem, 1.8vw, 1.25rem); color: var(--ink-2); max-width: 36rem; margin: 0 0 2rem; }
+    .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .demo-note { font-size: .88rem; color: var(--ink-3); margin-top: .6rem; }
+    .loom { position: relative; aspect-ratio: 1 / 1.05; width: 100%; max-width: 520px; justify-self: center; }
+    .loom canvas { width: 100%; height: 100%; display: block; }
+    .loom figcaption { position: absolute; right: 0; bottom: -1.6rem; font-size: .78rem; color: var(--ink-3); font-style: italic; }
+
+    /* woven divider */
+    .band { height: 18px; background:
+      repeating-linear-gradient(90deg, transparent 0 9px, rgba(0,0,0,.12) 9px 10px),
+      linear-gradient(90deg, var(--indigo) 0 12%, var(--madder) 12% 24%, var(--ochre) 24% 36%, var(--teal) 36% 48%, var(--plum) 48% 60%, var(--ochre) 60% 72%, var(--madder) 72% 84%, var(--indigo) 84% 100%);
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 18px, rgba(0,0,0,.72) 18px 36px); mask: repeating-linear-gradient(90deg, #000 0 18px, rgba(0,0,0,.72) 18px 36px); opacity: .9; }
+
+    /* sections */
+    section.s { padding: 5rem 0; }
+    .over { display: inline-flex; align-items: center; gap: .6rem; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; color: var(--ink-2); margin: 0 0 .8rem; font-weight: 600; }
+    .over::before { content: ""; width: 28px; height: 3px; border-radius: 3px; background: var(--c, var(--madder)); }
+    section.s h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; margin: 0 0 1rem; max-width: 22ch; }
+    .sub { color: var(--ink-2); max-width: 44rem; font-size: 1.07rem; margin: 0 0 3rem; }
+    .step { display: grid; gap: 2.2rem; align-items: center; margin: 0 0 4.5rem; }
+    @media (min-width: 940px) { .step { grid-template-columns: 5fr 7fr; } .step.flip > :first-child { order: 2; } .step.tall { grid-template-columns: 7fr 4fr; } }
+    .num { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--c); color: #fff; font: 600 1.05rem Fraunces, serif; }
+    .step h3 { font-size: 1.7rem; margin: .8rem 0 .7rem; line-height: 1.15; }
+    .step p, .step li { color: var(--ink-2); }
+    .step ul { padding-left: 0; list-style: none; margin: 1rem 0 0; }
+    .step li { padding-left: 1.6rem; position: relative; margin: .45rem 0; }
+    .step li::before { content: ""; position: absolute; left: 0; top: .72em; width: 1rem; height: 3px; border-radius: 3px; background: var(--c); }
+
+    /* screenshots laid on cloth */
+    .piece { margin: 0; position: relative; }
+    .piece img { display: block; width: 100%; height: auto; border-radius: 10px; background: #f6f6f3; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 50px -18px rgba(43,38,32,.45), 0 2px 6px rgba(43,38,32,.12); }
+    .piece::before { content: ""; position: absolute; inset: -10px; border-radius: 16px; border: 2px dashed color-mix(in srgb, var(--c, var(--madder)) 55%, transparent); pointer-events: none; }
+    .piece.narrow { width: 100%; max-width: 340px; margin: 0 auto; }
+    .piece figcaption { margin-top: 1rem; font-size: .9rem; color: var(--ink-3); }
+
+    .cards { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1.4rem 1.5rem 1.5rem; position: relative; overflow: hidden; }
+    .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c, var(--teal)); }
+    .card h3 { font-size: 1.22rem; margin: 0 0 .5rem; }
+    .card p { margin: 0; color: var(--ink-2); font-size: .98rem; line-height: 1.6; }
+    .two { display: grid; gap: 2.4rem; align-items: start; }
+    @media (min-width: 940px) { .two { grid-template-columns: 1.15fr 1fr; } .two.even { grid-template-columns: 1fr 1fr; } }
+
+    /* pilot */
+    .pilot { background: var(--linen-2); }
+    .pilot .wrap { display: grid; gap: 2.5rem; }
+    @media (min-width: 940px) { .pilot .wrap { grid-template-columns: 1fr 1fr; align-items: start; } }
+    form.f { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 1.7rem; }
+    .f label { display: block; font-size: .86rem; font-weight: 500; color: var(--ink-2); margin: 1rem 0 .35rem; }
+    .f label:first-of-type { margin-top: 0; }
+    .f input, .f select, .f textarea { width: 100%; padding: .75rem .85rem; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--linen); color: var(--ink); font: inherit; }
+    .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--ochre); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ochre) 30%, transparent); }
+    .f textarea { min-height: 6.5rem; resize: vertical; }
+    .f .btn { margin-top: 1.3rem; }
+    .f .note { font-size: .84rem; color: var(--ink-3); margin: .9rem 0 0; }
+    .f .ok { color: var(--teal); } .f .err { color: var(--madder); }
+
+    dl.faq { max-width: 50rem; margin: 0; }
+    .faq dt { font: 500 1.25rem Fraunces, serif; margin-top: 2rem; }
+    .faq dd { margin: .5rem 0 0; color: var(--ink-2); }
+
+    footer.foot { border-top: 1px solid var(--rule); padding: 2rem 0 2.6rem; font-size: .86rem; color: var(--ink-3); }
+    footer.foot p { margin: .25rem 0; }
+    footer.foot a { color: var(--ink-2); }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap">
+    <a href="#top" class="mark" aria-label="Threadfall, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--card)" stroke="var(--rule)"/><path d="M9 5v22M16 5v22M23 5v22" stroke="var(--indigo)" stroke-width="3.4" stroke-linecap="round"/><path d="M5 12h22" stroke="var(--madder)" stroke-width="3.4" stroke-linecap="round"/><path d="M5 20h22" stroke="var(--ochre)" stroke-width="3.4" stroke-linecap="round"/><path d="M16 9.6v4.8M9 17.6v4.8M23 17.6v4.8" stroke="var(--indigo)" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span><b>Threadfall</b> <small>by Thomas Bierly</small></span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#how">How it works</a>
+      <a href="#students">For students</a>
+      <a href="#teams">For teaching teams</a>
+      <a href="#faq">Questions</a>
+      <a href="demo/">Try the demo</a>
+    </nav>
+    <a href="#pilot" class="btn">Register interest</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="status"><i aria-hidden="true"></i>In development · pilots in 2027</span>
+        <h1>Semester-long simulations, <em>woven</em> from your own story.</h1>
+        <p class="lead">Every decision is a thread. Threadfall lets teaching staff lay out a branching simulation on a timeline, without code, and AI weaves in the weekly documents, characters and choices. Students play in teams, week by week, and are marked on their reasoning and reflection.</p>
+        <div class="actions">
+          <a href="demo/" class="btn">Try the student demo →</a>
+          <a href="#pilot" class="btn line">Register interest in a pilot</a>
+        </div>
+        <p class="demo-note">Play four short weeks as a student, in your browser. No sign-in needed.</p>
+      </div>
+      <figure class="loom" aria-hidden="true">
+        <canvas id="loom"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--indigo)">How it works</p>
+      <h2 id="how-h">You hold the threads. AI does the weaving.</h2>
+      <p class="sub">Most staff have a good story to tell and no time to write twelve weeks of documents. Threadfall takes the plan you sketch and turns it into a complete simulation, then checks that it plays fairly.</p>
+
+      <div class="step" style="--c: var(--madder)">
+        <div>
+          <span class="num">1</span>
+          <h3>Plan the story on a timeline</h3>
+          <p>Drag cards onto weeks: what happens, the decisions students face, the information you hold back, and the consequences of earlier choices that arrive weeks later. Every card is a plain form, so there is nothing to code.</p>
+          <ul>
+            <li>Decisions where every option has a real cost, now or later</li>
+            <li>Secrets that only come out if students ask the right question</li>
+            <li>Consequences students can still avoid, if they notice in time</li>
+          </ul>
+        </div>
+        <figure class="piece"><img src="img/timeline.webp" width="1408" height="556" alt="Threadfall's story timeline: four week columns holding cards for plot points, decisions, a secret, a conversation, an activity, a consequence and a twist, each week showing what is taught and a Suggest ideas button."></figure>
+      </div>
+
+      <div class="step flip" style="--c: var(--ochre)">
+        <div>
+          <span class="num">2</span>
+          <h3>Tie it to what you teach</h3>
+          <p>List each week’s topics and the theories or frameworks students meet. Threadfall suggests plot points, decisions and activities that make students use them, such as ranking stakeholders on a power–interest grid before a difficult meeting. You keep the ideas you like.</p>
+          <p>Reflection questions ask students to apply each week’s ideas to what happened in their simulation, not just to define them.</p>
+        </div>
+        <figure class="piece"><img src="img/taught.webp" width="1408" height="354" loading="lazy" alt="The What's taught step: for each week, a topic, the theories or frameworks covered, and optional readings."></figure>
+      </div>
+
+      <div class="step tall" style="--c: var(--teal)">
+        <div>
+          <span class="num">3</span>
+          <h3>Give the characters a life of their own</h3>
+          <p>Describe each character in a few lines: what they want, what they will tell students, and what they keep back. Students talk to them in conversations played by AI, which stay in character and give up secrets only when pushed.</p>
+          <p>Characters have illustrated faces and voices chosen by the designer, and their mouths move as they speak. The words are always on screen to read.</p>
+          <p><a href="demo/" class="btn line">Meet Marta in the student demo →</a></p>
+          <p class="demo-note">The demo uses sample replies instead of live AI.</p>
+        </div>
+        <figure class="piece narrow"><img src="img/cast.webp" width="340" height="1060" loading="lazy" alt="A character card for Marta Ilic, chair of a fishers' co-op: what she wants, what she will tell students, what she keeps back, how she talks, and her illustrated face with skin, hair and clothing choices."></figure>
+      </div>
+
+      <div class="step flip" style="--c: var(--plum)">
+        <div>
+          <span class="num">4</span>
+          <h3>AI weaves it together, and checks the cloth</h3>
+          <p>The AI writes the weekly emails, memos, news stories and data, using your names, numbers and tone, and keeps them consistent from week to week.</p>
+          <ul>
+            <li>A thousand simulated teams play every path, so you see if one option always wins or every team ends up in the same place</li>
+            <li>Ask for small changes in plain words and see exactly what would change before anything is saved</li>
+          </ul>
+        </div>
+        <figure class="piece"><img src="img/card.webp" width="1440" height="900" loading="lazy" alt="Editing a decision card beside the timeline: the situation, who decides, and each option with what happens straight away and what happens later."></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s" id="students" aria-labelledby="students-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--teal)">For students</p>
+      <h2 id="students-h">A story that unfolds over the whole semester.</h2>
+      <p class="sub">Each week opens on its own date, so students can’t race ahead, and the work is marked weekly together with a reflection. Weeks never lock: a student who falls behind can catch up, for partial credit.</p>
+      <p><a href="demo/" class="btn">Play the student demo →</a></p>
+      <div class="two">
+        <figure class="piece" style="--c: var(--teal)"><img src="img/student.webp" width="1440" height="900" loading="lazy" alt="A student's week 1: the council's brief, a team vote on how to start with each teammate's vote shown, a box to explain the choice, and indicators for budget, community trust, harbour ecology, political momentum and personal credibility.">
+          <figcaption>Team decisions are settled by vote, and every student explains their choice in their own words.</figcaption></figure>
+        <div class="cards">
+          <div class="card" style="--c: var(--madder)"><h3>Teams with roles</h3><p>Each student plays a role, such as finance lead or community liaison. Some information reaches only one role, so teammates have to share what they know.</p></div>
+          <div class="card" style="--c: var(--ochre)"><h3>Paths that genuinely differ</h3><p>Earlier choices change what each team reads and faces later, and how its story ends.</p></div>
+          <div class="card" style="--c: var(--indigo)"><h3>Reasoning, not right answers</h3><p>Students are marked on how well they reason and reflect, not on picking a particular option.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s" id="teams" aria-labelledby="teams-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--ochre)">For teaching teams</p>
+      <h2 id="teams-h">See every team’s thread, every week.</h2>
+      <p class="sub">The class dashboard shows each team’s progress, the decisions it is weighing and where it might be stuck. A team’s story so far shows what it decided and why, the consequences that hit or were averted, and what is coming that the students don’t know about yet.</p>
+      <div class="two even">
+        <figure class="piece" style="--c: var(--ochre)"><img src="img/dashboard.webp" width="1100" height="921" loading="lazy" alt="The class dashboard: week 1, students submitted, open team decisions, and a card per team with each member's status, the vote so far, the team's indicators and warnings such as a split vote.">
+          <figcaption>The class dashboard, filtered to a tutor’s own tutorial.</figcaption></figure>
+        <figure class="piece" style="--c: var(--plum)"><img src="img/story.webp" width="1100" height="1022" loading="lazy" alt="A team's story so far: a briefing area, the decision the team is weighing with votes and who hasn't voted, the week-by-week history, where the team stands, what it might be stuck on, and members' status.">
+          <figcaption>One team’s story so far, with an optional AI briefing drawn only from these facts.</figcaption></figure>
+      </div>
+      <div class="cards" style="margin-top:2.5rem">
+        <div class="card" style="--c: var(--teal)"><h3>Marking help, tutor decides</h3><p>AI can suggest a mark and feedback against your rubric. It only counts once a tutor confirms it.</p></div>
+        <div class="card" style="--c: var(--madder)"><h3>Fits how your course runs</h3><p>Form teams by hand or from a class list, and download marks as a gradebook CSV. A Canvas connection (LTI 1.3) is built and awaiting university approval.</p></div>
+        <div class="card" style="--c: var(--indigo)"><h3>Each person sees their own courses</h3><p>Designers build simulations; instructors and tutors run courses, see only theirs, and can’t change the simulation itself.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s pilot" id="pilot" aria-labelledby="pilot-h">
+    <div class="wrap">
+      <div>
+        <p class="over" style="--c: var(--madder)">Pilots</p>
+        <h2 id="pilot-h">Weave Threadfall into your course in 2027.</h2>
+        <p class="sub" style="margin-bottom:1rem">Threadfall grew out of a semester-long simulation that ran with university business students. We are now looking for a small number of courses to pilot it with in 2027.</p>
+        <p class="sub">Tell us about your course and we will be in touch.</p>
+      </div>
+      <form class="f" id="tf-form" novalidate>
+        <input type="hidden" name="interest" value="Threadfall">
+        <label for="tf-name">Name</label><input id="tf-name" name="name" type="text" autocomplete="name" required>
+        <label for="tf-email">Work email</label><input id="tf-email" name="email" type="email" autocomplete="email" required>
+        <label for="tf-org">University or organisation</label><input id="tf-org" name="organisation" type="text" autocomplete="organization">
+        <label for="tf-role">I am…</label>
+        <select id="tf-role" name="role"><option>A course coordinator or lecturer</option><option>A learning designer</option><option>A head of school or program director</option><option>Something else</option></select>
+        <label for="tf-msg">About your course (optional)</label><textarea id="tf-msg" name="message" placeholder="Discipline, student numbers, when it runs, what you'd like students to practise"></textarea>
+        <button type="submit" class="btn">Register interest</button>
+        <p class="note" id="tf-status" role="status">We only use this to reply to you. See our <a href="privacy.html">privacy policy</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--plum)">Questions</p>
+      <h2 id="faq-h">Good to know</h2>
+      <dl class="faq">
+        <dt>Do I need to be technical?</dt>
+        <dd>No. You plan the story in plain forms and on a timeline. An advanced editor is there for people who want it, but you never need to touch it.</dd>
+        <dt>Where is student data kept?</dt>
+        <dd>Threadfall is built to run on Amazon Web Services in Sydney, with its AI through Amazon Bedrock in Australia, so student work stays in Australia. Student work is not used to train AI models.</dd>
+        <dt>What happens if the AI is unavailable?</dt>
+        <dd>Threadfall says so plainly. It never makes up a character’s reply, and marks only ever come from a tutor.</dd>
+        <dt>How much will it cost?</dt>
+        <dd>Pricing will be per student place for a course, or a site licence for an institution, and will be published before Threadfall is offered beyond its pilot courses. Pilot courses will hear first.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Threadfall is made by <a href="/">Thomas Bierly</a>, Melbourne, Victoria, Australia. It grew out of <a href="/projects/#meridian">Operation Meridian</a>. · <a href="mailto:hello@thomasbierly.com">hello@thomasbierly.com</a></p>
+    <p>&copy; 2026 Thomas Bierly.</p>
+  </div>
+</footer>
+
+<script>
+/* The loom: loose strands of yarn drift in and gather onto the loom, then coloured
+   weft threads pass over and under, row by row, into a tapestry with a diamond motif.
+   With reduced motion, the finished tapestry is drawn at once. */
+(() => {
+  const canvas = document.getElementById('loom');
+  const ctx = canvas.getContext('2d');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLS = 23, ROWS = 25;
+  const GATHER = 2.6, ROW_T = .13, WEFT_AT = 2.1, END = WEFT_AT + ROWS * ROW_T + 1;
+  let W = 0, H = 0, start = 0, running = false;
+  const pal = () => ({ indigo: css('--indigo'), madder: css('--madder'), ochre: css('--ochre'), teal: css('--teal'), plum: css('--plum'), sage: css('--sage'), card: css('--card') });
+  const ease = t => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+  const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
+  // weft-faced, like a real tapestry: the weft carries a stepped diamond, the warp only peeks through
+  const weftColour = (r, c, p) => {
+    const d = Math.abs(r - (ROWS - 1) / 2) + Math.abs(c - (COLS - 1) / 2);
+    const ring = Math.floor(d / 2.4);
+    return [p.plum, p.ochre, p.madder, p.teal, p.indigo, p.ochre, p.madder][Math.min(ring, 6)];
+  };
+  const warpColour = (c, p) => (c === 0 || c === COLS - 1 ? p.indigo : '#e9dfcc');
+
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // a strand of yarn: soft shadow, colour, a highlight along one side and shade along the other
+  function strand(pts, colour, w, cap = 'butt') {
+    if (pts.length < 2) return;
+    const path = (dx = 0, dy = 0) => { ctx.beginPath(); ctx.moveTo(pts[0][0] + dx, pts[0][1] + dy); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] + dx, pts[i][1] + dy); };
+    const vertical = Math.abs(pts[pts.length - 1][1] - pts[0][1]) > Math.abs(pts[pts.length - 1][0] - pts[0][0]);
+    const ox = vertical ? w * .22 : 0, oy = vertical ? 0 : w * .22;
+    ctx.lineCap = cap; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(30,22,14,.22)'; ctx.lineWidth = w + 1.4; path(ox * .4, oy * .4 + .6); ctx.stroke();
+    ctx.strokeStyle = colour; ctx.lineWidth = w; path(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = w * .3; path(ox, oy); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = w * .22; path(-ox * .9, -oy * .9); ctx.stroke();
+  }
+
+  function frame(now) {
+    if (!start) start = now;
+    const t = reduce ? END + 1 : (now - start) / 1000;
+    const p = pal();
+    ctx.clearRect(0, 0, W, H);
+    const x0 = W * .1, x1 = W * .9, barY = H * .03, barH = Math.max(8, H * .028);
+    const y0 = H * .13, y1 = H * .86, bottom = H * .985;
+    const cw = (x1 - x0) / (COLS - 1), rh = (y1 - y0) / (ROWS - 1);
+    const warpW = cw * .62, weftW = rh * 1.02;
+
+    // the beam the warp hangs from
+    ctx.fillStyle = p.indigo;
+    ctx.beginPath(); ctx.roundRect(x0 - cw, barY, (x1 - x0) + cw * 2, barH, barH / 2); ctx.fill();
+
+    // warp: strands drift in from scattered places, swaying, and gather into line
+    const g = ease(t / GATHER);
+    const warp = [];
+    for (let c = 0; c < COLS; c++) {
+      const xTarget = x0 + c * cw;
+      const xFrom = W * (.05 + rnd(c + 1) * .9);
+      const lift = (1 - g) * H * (.15 + rnd(c + 7) * .25);
+      const pts = [];
+      for (let i = 0; i <= 48; i++) {
+        const k = i / 48;
+        const y = barY + barH + (bottom - barY - barH) * k - lift * (1 - k);
+        const sway = Math.sin(k * 4.2 + c * 1.3 + t * 2.4) * (1 - g) * cw * 3 * k + Math.sin(k * 9 + c) * (1 - g) * cw * .5;
+        const x = xTarget + (xFrom - xTarget) * (1 - g) * (1 - k * .3) + sway;
+        pts.push([x, y]);
+      }
+      warp.push(pts);
+      strand(pts, warpColour(c, p), warpW, 'round');
+    }
+
+    // weft: each row passes across from alternating sides, over one warp and under the next
+    const shown = (t - WEFT_AT) / ROW_T;
+    for (let r = 0; r < ROWS; r++) {
+      const prog = ease(shown - r);
+      if (prog <= 0) break;
+      const y = y0 + r * rh, ltr = r % 2 === 0;
+      const span = (x1 - x0) + cw;
+      const head = ltr ? x0 - cw / 2 + span * prog : x1 + cw / 2 - span * prog;
+      const lo = ltr ? x0 - cw / 2 : head, hi = ltr ? head : x1 + cw / 2;
+      for (let c = -1; c < COLS; c++) {
+        const a = Math.max(lo, x0 + c * cw), b = Math.min(hi, x0 + (c + 1) * cw);
+        if (b <= a) continue;
+        const colour = weftColour(r, Math.max(0, Math.min(COLS - 1, c + .5)), p);
+        strand([[a, y], [b, y]], colour, weftW);
+      }
+      // warp crossings that sit on top in this row
+      for (let c = 0; c < COLS; c++) {
+        const x = x0 + c * cw;
+        if ((r + c) % 2 !== 0 || x < lo || x > hi) continue;
+        strand([[x, y - rh * .32], [x, y + rh * .32]], warpColour(c, p), warpW * .7);
+      }
+    }
+
+    if (t < END) requestAnimationFrame(frame); else running = false;
+  }
+
+  const play = (fromStart) => { size(); if (fromStart) start = 0; else start = performance.now() - (END + 1) * 1000; if (!running) { running = true; requestAnimationFrame(frame); } };
+  // start when the hero is on screen
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { play(true); o.disconnect(); } }).observe(canvas);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => play(false), 150); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => play(false));
+})();
+
+/* Register interest */
+(() => {
+  const form = document.getElementById('tf-form');
+  const status = document.getElementById('tf-status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://formspree.io/f/xlgarebe', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.className = 'note ok';
+      status.textContent = 'Thank you. We have your details and will be in touch about pilots.';
+    } catch {
+      status.className = 'note err';
+      status.textContent = 'That didn’t send. Please email hello@thomasbierly.com instead.';
+    } finally { btn.disabled = false; btn.textContent = 'Register interest'; }
+  });
+})();
+</script>
+</body>
+</html>
