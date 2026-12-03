@@ -109,6 +109,14 @@
     .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c, var(--teal)); }
     .card h3 { font-size: 1.22rem; margin: 0 0 .5rem; }
     .card p { margin: 0; color: var(--ink-2); font-size: .98rem; line-height: 1.6; }
+    /* student comments */
+    .stats { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0 0 2.4rem; }
+    .stat b { display: block; font: 500 clamp(2.6rem, 6vw, 3.4rem)/1 Fraunces, Georgia, serif; color: var(--madder); }
+    .stat span { display: block; margin-top: .35rem; color: var(--ink-2); font-size: .95rem; max-width: 16rem; }
+    @media (min-width: 760px) { .cards.quotes { grid-template-columns: 1fr 1fr; } }
+    .quote blockquote { margin: 0; }
+    .quote blockquote p { font: 400 1.18rem/1.5 Fraunces, Georgia, serif; color: var(--ink); }
+    .quote-note { margin-top: 1rem; font-size: .86rem; color: var(--ink-3); }
     .two { display: grid; gap: 2.4rem; align-items: start; }
     @media (min-width: 940px) { .two { grid-template-columns: 1.15fr 1fr; } .two.even { grid-template-columns: 1fr 1fr; } }
 
@@ -293,6 +301,27 @@
         <div class="card" style="--c: var(--madder)"><h3>Fits how your course runs</h3><p>Form teams by hand or from a class list, and download marks as a gradebook CSV. A Canvas connection (LTI 1.3) is built and awaiting university approval.</p></div>
         <div class="card" style="--c: var(--indigo)"><h3>Each person sees their own courses</h3><p>Designers build simulations; instructors and tutors run courses, see only theirs, and can’t change the simulation itself.</p></div>
       </div>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s" id="evidence" aria-labelledby="evidence-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--plum)">From a real course</p>
+      <h2 id="evidence-h">Students say it’s what made the course click.</h2>
+      <p class="sub">Threadfall grew out of Operation Meridian, a semester-long simulation that students played week by week in an RMIT course.</p>
+      <div class="stats">
+        <p class="stat"><b>46</b><span>students played the first version over 12 weeks</span></p>
+        <p class="stat"><b>85%</b><span>overall satisfaction for the course in RMIT’s Course Experience Survey</span></p>
+      </div>
+      <div class="cards quotes">
+        <div class="card quote" style="--c: var(--madder)"><blockquote><p>“The Operation Meridian simulation was the most effective part. Making weekly decisions and seeing their consequences made the concepts easy to understand.”</p></blockquote></div>
+        <div class="card quote" style="--c: var(--teal)"><blockquote><p>“The interactive simulation was the most effective part of the course because it allowed me to apply AI concepts to realistic business decisions instead of only learning theories.”</p></blockquote></div>
+        <div class="card quote" style="--c: var(--ochre)"><blockquote><p>“I liked seeing how decisions made in earlier weeks created consequences later.”</p></blockquote></div>
+        <div class="card quote" style="--c: var(--indigo)"><blockquote><p>“Pushed the group to think about how to navigate decisions as a group.”</p></blockquote></div>
+      </div>
+      <p class="quote-note">Anonymous comments from students in RMIT’s Course Experience Survey, quoted as written. The 85% is the course’s overall score, not a score for the simulation alone.</p>
     </div>
   </section>
 
