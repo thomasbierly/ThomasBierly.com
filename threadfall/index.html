@@ -76,7 +76,8 @@
     section.s { padding: 5rem 0; }
     section.watch { padding-top: 1rem; }
     .watch .wrap { display: grid; gap: 2.2rem; align-items: center; }
-    @media (min-width: 900px) { .watch .wrap { grid-template-columns: 1fr minmax(0, 420px); gap: 4rem; } }
+    /* video on the left so this section mirrors the hero (picture right) instead of repeating it */
+    @media (min-width: 900px) { .watch .wrap { grid-template-columns: minmax(0, 420px) 1fr; gap: 4rem; } .watch-video { order: -1; } }
     .watch-video { margin: 0; justify-self: center; width: 100%; max-width: 420px; }
     .watch-video video { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--linen-2); box-shadow: 0 18px 50px rgba(43,38,32,.16); }
     .watch-video figcaption { font-size: .82rem; color: var(--ink-3); margin-top: .7rem; text-align: center; }
@@ -179,7 +180,6 @@
         <p class="over" style="--c: var(--madder)">See it in 34 seconds</p>
         <h2 id="watch-h">Case studies ask students what they’d do. Threadfall makes them do it.</h2>
         <p class="sub">A quick look at a week from both sides: what students do and live with, and how you build it.</p>
-        <p><a href="demo/" class="btn">Try the student demo →</a></p>
         <details class="transcript">
           <summary>Read the transcript</summary>
           <p>Case studies ask students what they’d do. Threadfall makes them do it. Your students run the organisation, week by week, as a team. Every choice has consequences. Weeks later, they’re managing the fallout. They sort, model and analyse, not just answer questions. You describe the story. AI builds the simulation, and you can change anything. Your tutors see how every team is going. Threadfall. Try the student demo at thomasbierly.com/threadfall.</p>
