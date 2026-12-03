@@ -74,6 +74,15 @@
 
     /* sections */
     section.s { padding: 5rem 0; }
+    section.watch { padding-top: 1rem; }
+    .watch .wrap { display: grid; gap: 2.2rem; align-items: center; }
+    @media (min-width: 900px) { .watch .wrap { grid-template-columns: 1fr minmax(0, 420px); gap: 4rem; } }
+    .watch-video { margin: 0; justify-self: center; width: 100%; max-width: 420px; }
+    .watch-video video { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--linen-2); box-shadow: 0 18px 50px rgba(43,38,32,.16); }
+    .watch-video figcaption { font-size: .82rem; color: var(--ink-3); margin-top: .7rem; text-align: center; }
+    .transcript { margin-top: 1.4rem; color: var(--ink-2); max-width: 36rem; }
+    .transcript summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .transcript p { margin: .6rem 0 0; }
     .over { display: inline-flex; align-items: center; gap: .6rem; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; color: var(--ink-2); margin: 0 0 .8rem; font-weight: 600; }
     .over::before { content: ""; width: 28px; height: 3px; border-radius: 3px; background: var(--c, var(--madder)); }
     section.s h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; margin: 0 0 1rem; max-width: 22ch; }
@@ -164,6 +173,29 @@
     </div>
   </section>
 
+  <section class="s watch" id="watch" aria-labelledby="watch-h">
+    <div class="wrap">
+      <div class="watch-text">
+        <p class="over" style="--c: var(--madder)">See it in 34 seconds</p>
+        <h2 id="watch-h">Case studies ask students what they’d do. Threadfall makes them do it.</h2>
+        <p class="sub">A quick look at a week from both sides: what students do and live with, and how you build it.</p>
+        <p><a href="demo/" class="btn">Try the student demo →</a></p>
+        <details class="transcript">
+          <summary>Read the transcript</summary>
+          <p>Case studies ask students what they’d do. Threadfall makes them do it. Your students run the organisation, week by week, as a team. Every choice has consequences. Weeks later, they’re managing the fallout. They sort, model and analyse, not just answer questions. You describe the story. AI builds the simulation, and you can change anything. Your tutors see how every team is going. Threadfall. Try the student demo at thomasbierly.com/threadfall.</p>
+        </details>
+      </div>
+      <figure class="watch-video">
+        <video controls playsinline preload="none" poster="video/poster.webp" width="720" height="900"
+          aria-label="A 34-second introduction to Threadfall, with a voiceover and captions">
+          <source src="video/threadfall-34s.mp4" type="video/mp4">
+          <a href="video/threadfall-34s.mp4">Download the video (MP4, 2 MB)</a>
+        </video>
+        <figcaption>Captions are part of the video. Voiceover generated with Amazon Polly.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <div class="band" role="presentation"></div>
 
   <section class="s" id="how" aria-labelledby="how-h">
@@ -183,7 +215,7 @@
             <li>Consequences students can still avoid, if they notice in time</li>
           </ul>
         </div>
-        <figure class="piece"><img src="img/timeline.webp" width="1408" height="556" alt="Threadfall's story timeline: four week columns holding cards for plot points, decisions, a secret, a conversation, an activity, a consequence and a twist, each week showing what is taught and a Suggest ideas button."></figure>
+        <figure class="piece"><img src="img/timeline.webp" width="2816" height="1112" alt="Threadfall's story timeline: four week columns holding cards for plot points, decisions, a secret, a conversation, an activity, a consequence and a twist, each week showing what is taught and a Suggest ideas button."></figure>
       </div>
 
       <div class="step flip" style="--c: var(--ochre)">
@@ -193,7 +225,7 @@
           <p>List each week’s topics and the theories or frameworks students meet. Threadfall suggests plot points, decisions and activities that make students use them, such as ranking stakeholders on a power–interest grid before a difficult meeting. You keep the ideas you like.</p>
           <p>Reflection questions ask students to apply each week’s ideas to what happened in their simulation, not just to define them.</p>
         </div>
-        <figure class="piece"><img src="img/taught.webp" width="1408" height="354" loading="lazy" alt="The What's taught step: for each week, a topic, the theories or frameworks covered, and optional readings."></figure>
+        <figure class="piece"><img src="img/taught.webp" width="2816" height="710" loading="lazy" alt="The What's taught step: for each week, a topic, the theories or frameworks covered, and optional readings."></figure>
       </div>
 
       <div class="step tall" style="--c: var(--teal)">
@@ -205,7 +237,7 @@
           <p><a href="demo/" class="btn line">Meet Marta in the student demo →</a></p>
           <p class="demo-note">The demo uses sample replies instead of live AI.</p>
         </div>
-        <figure class="piece narrow"><img src="img/cast.webp" width="340" height="1060" loading="lazy" alt="A character card for Marta Ilic, chair of a fishers' co-op: what she wants, what she will tell students, what she keeps back, how she talks, and her illustrated face with skin, hair and clothing choices."></figure>
+        <figure class="piece narrow"><img src="img/cast.webp" width="680" height="2120" loading="lazy" alt="A character card for Marta Ilic, chair of a fishers' co-op: what she wants, what she will tell students, what she keeps back, how she talks, and her illustrated face with skin, hair and clothing choices."></figure>
       </div>
 
       <div class="step flip" style="--c: var(--plum)">
@@ -218,7 +250,7 @@
             <li>Ask for small changes in plain words and see exactly what would change before anything is saved</li>
           </ul>
         </div>
-        <figure class="piece"><img src="img/card.webp" width="1440" height="900" loading="lazy" alt="Editing a decision card beside the timeline: the situation, who decides, and each option with what happens straight away and what happens later."></figure>
+        <figure class="piece"><img src="img/card.webp" width="2880" height="1800" loading="lazy" alt="Editing a decision card beside the timeline: the situation, who decides, and each option with what happens straight away and what happens later."></figure>
       </div>
     </div>
   </section>
@@ -232,7 +264,7 @@
       <p class="sub">Each week opens on its own date, so students can’t race ahead, and the work is marked weekly together with a reflection. Weeks never lock: a student who falls behind can catch up, for partial credit.</p>
       <p><a href="demo/" class="btn">Play the student demo →</a></p>
       <div class="two">
-        <figure class="piece" style="--c: var(--teal)"><img src="img/student.webp" width="1440" height="900" loading="lazy" alt="A student's week 1: the council's brief, a team vote on how to start with each teammate's vote shown, a box to explain the choice, and indicators for budget, community trust, harbour ecology, political momentum and personal credibility.">
+        <figure class="piece" style="--c: var(--teal)"><img src="img/student.webp" width="2880" height="1800" loading="lazy" alt="A student’s week 1, shown as an episode: a title card with the in-world date and place, the four-week journey with due dates, the mayor’s urgent email, and the week’s to-do list marking what is a team vote and what is theirs alone.">
           <figcaption>Team decisions are settled by vote, and every student explains their choice in their own words.</figcaption></figure>
         <div class="cards">
           <div class="card" style="--c: var(--madder)"><h3>Teams with roles</h3><p>Each student plays a role, such as finance lead or community liaison. Some information reaches only one role, so teammates have to share what they know.</p></div>
@@ -251,9 +283,9 @@
       <h2 id="teams-h">See every team’s thread, every week.</h2>
       <p class="sub">The class dashboard shows each team’s progress, the decisions it is weighing and where it might be stuck. A team’s story so far shows what it decided and why, the consequences that hit or were averted, and what is coming that the students don’t know about yet.</p>
       <div class="two even">
-        <figure class="piece" style="--c: var(--ochre)"><img src="img/dashboard.webp" width="1100" height="921" loading="lazy" alt="The class dashboard: week 1, students submitted, open team decisions, and a card per team with each member's status, the vote so far, the team's indicators and warnings such as a split vote.">
+        <figure class="piece" style="--c: var(--ochre)"><img src="img/dashboard.webp" width="2200" height="1594" loading="lazy" alt="The class dashboard: week 1, students submitted, open team decisions, and a card per team with each member's status, the vote so far, the team's indicators and warnings such as a split vote.">
           <figcaption>The class dashboard, filtered to a tutor’s own tutorial.</figcaption></figure>
-        <figure class="piece" style="--c: var(--plum)"><img src="img/story.webp" width="1100" height="1022" loading="lazy" alt="A team's story so far: a briefing area, the decision the team is weighing with votes and who hasn't voted, the week-by-week history, where the team stands, what it might be stuck on, and members' status.">
+        <figure class="piece" style="--c: var(--plum)"><img src="img/story.webp" width="2200" height="2026" loading="lazy" alt="A team's story so far: a briefing area, the decision the team is weighing with votes and who hasn't voted, the week-by-week history, where the team stands, what it might be stuck on, and members' status.">
           <figcaption>One team’s story so far, with an optional AI briefing drawn only from these facts.</figcaption></figure>
       </div>
       <div class="cards" style="margin-top:2.5rem">
