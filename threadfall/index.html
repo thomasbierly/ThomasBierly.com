@@ -609,9 +609,19 @@
   }
 
   const play = (fromStart) => { size(); if (fromStart) start = 0; else start = performance.now() - (END + 1) * 1000; if (!running) { running = true; requestAnimationFrame(frame); } };
-  // start when the hero is on screen
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { play(true); o.disconnect(); } }).observe(canvas);
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => play(false), 150); });
+  // start when half of the loom is on screen (on phones it sits below the fold)
+  let begun = false;
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { begun = true; play(true); o.disconnect(); } }, { threshold: 0.5 }).observe(canvas);
+  // Phones fire resize when the address bar hides on scroll: ignore height-only changes, and never
+  // skip an unfinished weave to its end; just fit the new size and keep weaving.
+  let rt, lastW = innerWidth;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+    if (innerWidth === lastW) return;
+    lastW = innerWidth;
+    if (!begun) { size(); return; }
+    if (running) { size(); return; }
+    play(false);
+  }, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => play(false));
 })();
 
