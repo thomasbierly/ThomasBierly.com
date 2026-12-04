@@ -109,6 +109,29 @@
     .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c, var(--teal)); }
     .card h3 { font-size: 1.22rem; margin: 0 0 .5rem; }
     .card p { margin: 0; color: var(--ink-2); font-size: .98rem; line-height: 1.6; }
+    /* inside a week, learning design, secure assessment */
+    .acts { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    .act { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem 1.3rem; }
+    .act h3 { font-size: 1.12rem; margin: 0 0 .4rem; }
+    .act p { margin: 0; color: var(--ink-2); font-size: .95rem; line-height: 1.6; }
+    .act .tag { display: inline-block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c, var(--madder)); font-weight: 600; margin-bottom: .35rem; }
+    .fw { margin-top: 2.6rem; }
+    .fw h3 { font-size: 1.35rem; margin: 0 0 .4rem; }
+    .fw-groups { display: grid; gap: 1.2rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 1.2rem; }
+    .fw-groups h4 { margin: 0 0 .5rem; font: 600 .78rem/1.3 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .chips li { font-size: .88rem; padding: .28rem .65rem; border-radius: 999px; background: var(--card); border: 1px solid var(--rule); color: var(--ink-2); }
+    .theory { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+    .theory .card h3 small { display: block; font: 500 .8rem/1.4 Inter, sans-serif; color: var(--ink-3); margin-top: .25rem; letter-spacing: 0; }
+    .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: 0 0 2.4rem; padding: 0; list-style: none; counter-reset: step; }
+    .loop li { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem 1.1rem; position: relative; counter-increment: step; }
+    .loop li b { display: block; font: 500 1.1rem/1.2 Fraunces, Georgia, serif; margin-bottom: .3rem; }
+    .loop li b::before { content: counter(step) ". "; color: var(--madder); }
+    .loop li span { color: var(--ink-2); font-size: .92rem; line-height: 1.55; display: block; }
+    @media (max-width: 760px) { .loop { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 420px) { .loop { grid-template-columns: 1fr; } }
+    .secure { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+    .more { margin-top: 2rem; font-size: 1.02rem; }
     /* student comments */
     .stats { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0 0 2.4rem; }
     .stat b { display: block; font: 500 clamp(2.6rem, 6vw, 3.4rem)/1 Fraunces, Georgia, serif; color: var(--madder); }
@@ -141,6 +164,7 @@
     footer.foot { border-top: 1px solid var(--rule); padding: 2rem 0 2.6rem; font-size: .86rem; color: var(--ink-3); }
     footer.foot p { margin: .25rem 0; }
     footer.foot a { color: var(--ink-2); }
+      .nav a { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -154,10 +178,11 @@
     </a>
     <nav class="nav" aria-label="On this page">
       <a href="#how">How it works</a>
-      <a href="#students">For students</a>
-      <a href="#teams">For teaching teams</a>
+      <a href="#students">Students</a>
+      <a href="#teams">Teaching teams</a>
+      <a href="#learning">Learning design</a>
       <a href="#faq">Questions</a>
-      <a href="demo/">Try the demo</a>
+      <a href="demo/">Demo</a>
     </nav>
     <a href="#pilot" class="btn">Register interest</a>
   </div>
@@ -285,6 +310,37 @@
 
   <div class="band" role="presentation"></div>
 
+  <section class="s" id="inside" aria-labelledby="inside-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--madder)">Inside a week</p>
+      <h2 id="inside-h">Students do the work of the organisation, not a quiz about it.</h2>
+      <p class="sub">Each week opens like an episode, on its own date in the story, and gives students the material and tasks a real team would face. Designers choose the mix for each week.</p>
+      <div class="acts">
+        <div class="act" style="--c: var(--indigo)"><span class="tag">Read</span><h3>Documents from the world of the story</h3><p>Memos, emails, news stories, reports, spreadsheets and social posts, written in the voice of whoever sent them.</p></div>
+        <div class="act" style="--c: var(--teal)"><span class="tag">Ask</span><h3>Conversations with characters</h3><p>Students question voiced characters who want things of their own. Some information only comes out when a student asks the right question.</p></div>
+        <div class="act" style="--c: var(--madder)"><span class="tag">Decide</span><h3>Team decisions, individual reasons</h3><p>Teams settle decisions by vote, and every student explains their own choice. Every option has a cost, now or later.</p></div>
+        <div class="act" style="--c: var(--ochre)"><span class="tag">Analyse</span><h3>Sort, rank and allocate</h3><p>Students place stakeholders on a power–interest grid, rank priorities, split a budget, or choose a shortlist where each option has a price.</p></div>
+        <div class="act" style="--c: var(--plum)"><span class="tag">Model</span><h3>Models and real data</h3><p>Sliders drive a live model with genuine trade-offs, and datasets come with a chart and a question to answer from the data.</p></div>
+        <div class="act" style="--c: var(--indigo)"><span class="tag">Predict</span><h3>Forecasts that come back</h3><p>Students predict how a measure will move and say how confident they are. The answer is revealed weeks later, beside what actually happened.</p></div>
+        <div class="act" style="--c: var(--teal)"><span class="tag">Think it through</span><h3>Frameworks on a shared board</h3><p>Sticky-note boards for the frameworks business schools teach, done alone or as a team, with each note able to cite a quote, document or dataset from the story.</p></div>
+        <div class="act" style="--c: var(--madder)"><span class="tag">Reflect</span><h3>A reflection every week</h3><p>Questions ask students to apply the week’s ideas to what happened in their own simulation, so no two reflections can be the same.</p></div>
+      </div>
+      <div class="fw">
+        <h3>47 frameworks, ready to place in any week</h3>
+        <p class="sub" style="margin-bottom:0">Each one is a board with named zones and short guidance. Designers choose whether it is individual or team work, and students can bring their own notes into the team’s board before agreeing what matters.</p>
+        <div class="fw-groups">
+          <div><h4>Understanding people</h4><ul class="chips"><li>Empathy map</li><li>Persona</li><li>Journey map</li><li>Stakeholder salience</li></ul></div>
+          <div><h4>Making sense</h4><ul class="chips"><li>Affinity clustering</li><li>Five whys</li><li>Iceberg model</li><li>Fishbone</li><li>Force field analysis</li><li>Johari window</li></ul></div>
+          <div><h4>Ideas and testing</h4><ul class="chips"><li>Brainstorm with voting</li><li>How might we…?</li><li>Mind map</li><li>Storyboard</li><li>Assumption map</li><li>Impact–effort</li><li>Kano</li><li>Test card</li></ul></div>
+          <div><h4>Strategy and analysis</h4><ul class="chips"><li>SWOT</li><li>TOWS</li><li>PESTEL</li><li>Five forces</li><li>Generic strategies</li><li>Value chain</li><li>VRIO</li><li>Ansoff</li><li>BCG matrix</li><li>GE–McKinsey</li><li>McKinsey 7S</li><li>Balanced scorecard</li><li>Business Model Canvas</li><li>Lean Canvas</li><li>Strategy canvas</li><li>ERRC grid</li><li>Customer value fit</li><li>Mintzberg’s 5 Ps</li><li>Strategy on a page</li><li>CAGE distance</li><li>Scenario planning</li><li>OKRs</li></ul></div>
+          <div><h4>Change, risk and execution</h4><ul class="chips"><li>Lewin’s change model</li><li>Kotter’s eight steps</li><li>Risk matrix</li><li>RACI</li><li>Eisenhower matrix</li><li>PDCA</li><li>SMART goals</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
   <section class="s" id="teams" aria-labelledby="teams-h">
     <div class="wrap">
       <p class="over" style="--c: var(--ochre)">For teaching teams</p>
@@ -301,6 +357,51 @@
         <div class="card" style="--c: var(--madder)"><h3>Fits how your course runs</h3><p>Form teams by hand or from a class list, and download marks as a gradebook CSV. A Canvas connection (LTI 1.3) is built and awaiting university approval.</p></div>
         <div class="card" style="--c: var(--indigo)"><h3>Each person sees their own courses</h3><p>Designers build simulations; instructors and tutors run courses, see only theirs, and can’t change the simulation itself.</p></div>
       </div>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s" id="learning" aria-labelledby="learning-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--teal)">Learning design</p>
+      <h2 id="learning-h">Built on how people learn from experience.</h2>
+      <p class="sub">Threadfall is designed around ideas most teaching academics already use. It doesn’t replace your judgement about how to teach your discipline; it gives those ideas somewhere to happen, week after week.</p>
+      <ol class="loop" aria-label="The weekly learning cycle">
+        <li><b>Experience</b><span>The week’s events happen to the team: news, a difficult conversation, a decision with a cost.</span></li>
+        <li><b>Reflect</b><span>Students look back on what happened to them and why, in their own words.</span></li>
+        <li><b>Make sense</b><span>The week’s theory or framework gives them a way to explain it.</span></li>
+        <li><b>Try again</b><span>Next week’s decisions put that understanding to the test.</span></li>
+      </ol>
+      <div class="theory">
+        <div class="card" style="--c: var(--teal)"><h3>Experiential learning<small>Kolb’s learning cycle</small></h3><p>Each week runs the cycle above. Because consequences carry forward, students meet the results of their own earlier thinking rather than a fresh case each time.</p></div>
+        <div class="card" style="--c: var(--madder)"><h3>Serious play, not gamification<small>Game-based learning</small></h3><p>There are no points, badges or leaderboards. The story is the learning environment, and what keeps students engaged is the situation, not a reward system laid over coursework.</p></div>
+        <div class="card" style="--c: var(--indigo)"><h3>Authentic, situated learning<small>Learning in context</small></h3><p>Students take on roles in an organisation, read its documents and deal with its people, so knowledge is used in the kind of setting where it will matter.</p></div>
+        <div class="card" style="--c: var(--ochre)"><h3>Constructive alignment<small>Biggs</small></h3><p>Designers start from each week’s learning outcomes. Activities, frameworks, reflection questions and the rubric are all tied back to them.</p></div>
+        <div class="card" style="--c: var(--plum)"><h3>Productive struggle<small>Desirable difficulty</small></h3><p>Decisions have real costs and no option is best on every count. Consequences arrive later, and students who notice the warning signs in time can still avoid them.</p></div>
+        <div class="card" style="--c: var(--teal)"><h3>Collaborative learning<small>Positive interdependence</small></h3><p>Some information reaches only one role, so teammates have to share what they know, much as in a jigsaw classroom. Frameworks move from individual thinking to an agreed team view.</p></div>
+        <div class="card" style="--c: var(--madder)"><h3>Feedback and calibration<small>Metacognition</small></h3><p>Sorting tasks can reveal an expert answer with reasons, and forecasts are checked against what actually happened, so students learn how good their judgement is, not just whether they were right.</p></div>
+        <div class="card" style="--c: var(--indigo)"><h3>Reflective practice<small>Schön</small></h3><p>Weekly reflection asks students to connect theory to their own decisions and their effects, building the habit of reflecting on action.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" role="presentation"></div>
+
+  <section class="s" id="secure" aria-labelledby="secure-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--indigo)">Secure assessment</p>
+      <h2 id="secure-h">Every team’s story is different, so every report is its own.</h2>
+      <p class="sub">Generative AI has made many traditional assignments easy to outsource. Threadfall makes the evidence students write about specific to their own team, gathered over the whole semester, which supports the kind of secure, process-based assessment TEQSA’s 2023 guidance on assessment reform for the age of AI encourages. No assessment is immune to misuse, but this one is much harder to fake.</p>
+      <div class="secure">
+        <div class="card" style="--c: var(--indigo)"><h3>Paths that diverge</h3><p>Earlier choices change what each team reads, who it meets and what goes wrong. Two teams in the same week can be dealing with entirely different news.</p></div>
+        <div class="card" style="--c: var(--teal)"><h3>Reflection on what really happened</h3><p>Reflection questions can change with each team’s path, and a good answer has to refer to that team’s own events, people and data.</p></div>
+        <div class="card" style="--c: var(--madder)"><h3>Evidence from their own world</h3><p>Notes on a framework can cite a line from the student’s own conversation with a character, or a document only their team received.</p></div>
+        <div class="card" style="--c: var(--ochre)"><h3>No answers to pass on</h3><p>Other teams’ options and results stay hidden until the week is over, so a team that has decided can’t pass its answer to one still deciding.</p></div>
+        <div class="card" style="--c: var(--plum)"><h3>A record of the process</h3><p>Every decision, rationale, contribution and reflection is kept week by week. Tutors see each team’s story so far, not just a final product.</p></div>
+        <div class="card" style="--c: var(--indigo)"><h3>Tutors make the call</h3><p>AI can suggest a mark against your rubric, but only a tutor’s confirmation makes it count.</p></div>
+      </div>
+      <p class="more"><a href="design/">How to design a simulation that plays differently for every team →</a></p>
     </div>
   </section>
 

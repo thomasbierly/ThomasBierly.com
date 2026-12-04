@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designing a Threadfall simulation · A guide for teaching staff</title>
+  <meta name="description" content="How to design a semester-long Threadfall simulation that plays differently for every team: learning outcomes, decisions with real costs, delayed consequences, frameworks, reflection and secure assessment.">
+  <meta property="og:title" content="Designing a Threadfall simulation">
+  <meta property="og:description" content="Plan a branching simulation on a timeline. AI fills in the documents, characters and decisions. Students play week by week and reflect.">
+  <meta property="og:url" content="https://thomasbierly.com/threadfall/design/">
+  <meta property="og:image" content="https://thomasbierly.com/threadfall/img/timeline.webp">
+  <link rel="canonical" href="https://thomasbierly.com/threadfall/design/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5efe4'/%3E%3Cpath d='M8 4v24M16 4v24M24 4v24' stroke='%232f3e6e' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M4 11h24M4 21h24' stroke='%23a63d40' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --linen: #f5efe4; --linen-2: #ede4d3; --card: #fbf8f2; --ink: #2b2620; --ink-2: #5d554a; --ink-3: #8a8072;
+      --rule: rgba(43,38,32,.12);
+      --indigo: #2f3e6e; --madder: #a63d40; --ochre: #d39a2c; --teal: #2a7f7a; --plum: #6b3f69; --sage: #8aa17a;
+      --accent: var(--madder);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --linen: #1d1a16; --linen-2: #25211c; --card: #2a2620; --ink: #f1ebe0; --ink-2: #cbc2b4; --ink-3: #9d9486; --rule: rgba(241,235,224,.14); --indigo: #8fa0d8; --madder: #e07a74; --ochre: #e7b85a; --teal: #6cc0b8; --plum: #c296c0; --accent: #e9908a; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--linen); color: var(--ink); font: 400 17px/1.65 Inter, system-ui, sans-serif;
+      background-image: radial-gradient(rgba(43,38,32,.035) 1px, transparent 1px); background-size: 4px 4px; }
+    a { color: var(--accent); }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem 1rem; z-index: 99; }
+
+    /* header */
+    .head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--linen) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .head .wrap { display: flex; align-items: center; gap: 1.4rem; padding-top: .8rem; padding-bottom: .8rem; }
+    .mark { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
+    .mark svg { width: 30px; height: 30px; }
+    .mark b { font: 600 1.3rem/1 Fraunces, Georgia, serif; letter-spacing: .01em; }
+    .mark small { color: var(--ink-3); font-size: .78rem; }
+    .nav { display: flex; gap: 1.3rem; margin-left: auto; font-size: .93rem; }
+    .nav a { color: var(--ink-2); text-decoration: none; }
+    .nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+    .btn { display: inline-block; padding: .7rem 1.25rem; border-radius: 999px; background: var(--ink); color: var(--linen); text-decoration: none; font-weight: 600; font-size: .95rem; border: 2px solid var(--ink); white-space: nowrap; cursor: pointer; font-family: inherit; }
+    .btn:hover { background: var(--madder); border-color: var(--madder); color: #fff; }
+    .btn.line { background: transparent; color: var(--ink); }
+    .btn.line:hover { background: var(--ink); color: var(--linen); }
+    @media (max-width: 820px) { .nav { display: none; } .mark small { display: none; } .head .btn { margin-left: auto; padding: .55rem 1rem; font-size: .88rem; } }
+    :focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+
+    /* hero */
+    .hero { position: relative; overflow: hidden; }
+    .hero .wrap { display: grid; gap: 2rem; align-items: center; padding-top: 4.5rem; padding-bottom: 4rem; }
+    @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; padding-top: 6rem; padding-bottom: 5rem; } }
+    .status { display: inline-flex; align-items: center; gap: .55rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--rule); background: var(--card); padding: .35rem .85rem; border-radius: 999px; }
+    .status i { width: 9px; height: 9px; border-radius: 50%; background: var(--ochre); }
+    .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.02; margin: 1.1rem 0 1.2rem; }
+    .hero h1 em { font-style: italic; color: var(--madder); }
+    .hero .lead { font-size: clamp(1.08rem, 1.8vw, 1.25rem); color: var(--ink-2); max-width: 36rem; margin: 0 0 2rem; }
+    .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .demo-note { font-size: .88rem; color: var(--ink-3); margin-top: .6rem; }
+    .loom { position: relative; aspect-ratio: 1 / 1.05; width: 100%; max-width: 520px; justify-self: center; }
+    .loom canvas { width: 100%; height: 100%; display: block; }
+    .loom figcaption { position: absolute; right: 0; bottom: -1.6rem; font-size: .78rem; color: var(--ink-3); font-style: italic; }
+
+    /* woven divider */
+    .band { height: 18px; background:
+      repeating-linear-gradient(90deg, transparent 0 9px, rgba(0,0,0,.12) 9px 10px),
+      linear-gradient(90deg, var(--indigo) 0 12%, var(--madder) 12% 24%, var(--ochre) 24% 36%, var(--teal) 36% 48%, var(--plum) 48% 60%, var(--ochre) 60% 72%, var(--madder) 72% 84%, var(--indigo) 84% 100%);
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 18px, rgba(0,0,0,.72) 18px 36px); mask: repeating-linear-gradient(90deg, #000 0 18px, rgba(0,0,0,.72) 18px 36px); opacity: .9; }
+
+    /* sections */
+    section.s { padding: 5rem 0; }
+    section.watch { padding-top: 1rem; }
+    .watch .wrap { display: grid; gap: 2.2rem; align-items: center; }
+    /* video on the left so this section mirrors the hero (picture right) instead of repeating it */
+    @media (min-width: 900px) { .watch .wrap { grid-template-columns: minmax(0, 420px) 1fr; gap: 4rem; } .watch-video { order: -1; } }
+    .watch-video { margin: 0; justify-self: center; width: 100%; max-width: 420px; }
+    .watch-video video { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--linen-2); box-shadow: 0 18px 50px rgba(43,38,32,.16); }
+    .watch-video figcaption { font-size: .82rem; color: var(--ink-3); margin-top: .7rem; text-align: center; }
+    .transcript { margin-top: 1.4rem; color: var(--ink-2); max-width: 36rem; }
+    .transcript summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .transcript p { margin: .6rem 0 0; }
+    .over { display: inline-flex; align-items: center; gap: .6rem; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; color: var(--ink-2); margin: 0 0 .8rem; font-weight: 600; }
+    .over::before { content: ""; width: 28px; height: 3px; border-radius: 3px; background: var(--c, var(--madder)); }
+    section.s h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; margin: 0 0 1rem; max-width: 22ch; }
+    .sub { color: var(--ink-2); max-width: 44rem; font-size: 1.07rem; margin: 0 0 3rem; }
+    .step { display: grid; gap: 2.2rem; align-items: center; margin: 0 0 4.5rem; }
+    @media (min-width: 940px) { .step { grid-template-columns: 5fr 7fr; } .step.flip > :first-child { order: 2; } .step.tall { grid-template-columns: 7fr 4fr; } }
+    .num { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--c); color: #fff; font: 600 1.05rem Fraunces, serif; }
+    .step h3 { font-size: 1.7rem; margin: .8rem 0 .7rem; line-height: 1.15; }
+    .step p, .step li { color: var(--ink-2); }
+    .step ul { padding-left: 0; list-style: none; margin: 1rem 0 0; }
+    .step li { padding-left: 1.6rem; position: relative; margin: .45rem 0; }
+    .step li::before { content: ""; position: absolute; left: 0; top: .72em; width: 1rem; height: 3px; border-radius: 3px; background: var(--c); }
+
+    /* screenshots laid on cloth */
+    .piece { margin: 0; position: relative; }
+    .piece img { display: block; width: 100%; height: auto; border-radius: 10px; background: #f6f6f3; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 50px -18px rgba(43,38,32,.45), 0 2px 6px rgba(43,38,32,.12); }
+    .piece::before { content: ""; position: absolute; inset: -10px; border-radius: 16px; border: 2px dashed color-mix(in srgb, var(--c, var(--madder)) 55%, transparent); pointer-events: none; }
+    .piece.narrow { width: 100%; max-width: 340px; margin: 0 auto; }
+    .piece figcaption { margin-top: 1rem; font-size: .9rem; color: var(--ink-3); }
+
+    .cards { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1.4rem 1.5rem 1.5rem; position: relative; overflow: hidden; }
+    .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c, var(--teal)); }
+    .card h3 { font-size: 1.22rem; margin: 0 0 .5rem; }
+    .card p { margin: 0; color: var(--ink-2); font-size: .98rem; line-height: 1.6; }
+    /* inside a week, learning design, secure assessment */
+    .acts { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    .act { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem 1.3rem; }
+    .act h3 { font-size: 1.12rem; margin: 0 0 .4rem; }
+    .act p { margin: 0; color: var(--ink-2); font-size: .95rem; line-height: 1.6; }
+    .act .tag { display: inline-block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c, var(--madder)); font-weight: 600; margin-bottom: .35rem; }
+    .fw { margin-top: 2.6rem; }
+    .fw h3 { font-size: 1.35rem; margin: 0 0 .4rem; }
+    .fw-groups { display: grid; gap: 1.2rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 1.2rem; }
+    .fw-groups h4 { margin: 0 0 .5rem; font: 600 .78rem/1.3 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .chips li { font-size: .88rem; padding: .28rem .65rem; border-radius: 999px; background: var(--card); border: 1px solid var(--rule); color: var(--ink-2); }
+    .theory { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+    .theory .card h3 small { display: block; font: 500 .8rem/1.4 Inter, sans-serif; color: var(--ink-3); margin-top: .25rem; letter-spacing: 0; }
+    .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: 0 0 2.4rem; padding: 0; list-style: none; counter-reset: step; }
+    .loop li { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem 1.1rem; position: relative; counter-increment: step; }
+    .loop li b { display: block; font: 500 1.1rem/1.2 Fraunces, Georgia, serif; margin-bottom: .3rem; }
+    .loop li b::before { content: counter(step) ". "; color: var(--madder); }
+    .loop li span { color: var(--ink-2); font-size: .92rem; line-height: 1.55; display: block; }
+    @media (max-width: 760px) { .loop { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 420px) { .loop { grid-template-columns: 1fr; } }
+    .secure { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+    .more { margin-top: 2rem; font-size: 1.02rem; }
+    /* student comments */
+    .stats { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0 0 2.4rem; }
+    .stat b { display: block; font: 500 clamp(2.6rem, 6vw, 3.4rem)/1 Fraunces, Georgia, serif; color: var(--madder); }
+    .stat span { display: block; margin-top: .35rem; color: var(--ink-2); font-size: .95rem; max-width: 16rem; }
+    @media (min-width: 760px) { .cards.quotes { grid-template-columns: 1fr 1fr; } }
+    .quote blockquote { margin: 0; }
+    .quote blockquote p { font: 400 1.18rem/1.5 Fraunces, Georgia, serif; color: var(--ink); }
+    .quote-note { margin-top: 1rem; font-size: .86rem; color: var(--ink-3); }
+    .two { display: grid; gap: 2.4rem; align-items: start; }
+    @media (min-width: 940px) { .two { grid-template-columns: 1.15fr 1fr; } .two.even { grid-template-columns: 1fr 1fr; } }
+
+    /* pilot */
+    .pilot { background: var(--linen-2); }
+    .pilot .wrap { display: grid; gap: 2.5rem; }
+    @media (min-width: 940px) { .pilot .wrap { grid-template-columns: 1fr 1fr; align-items: start; } }
+    form.f { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 1.7rem; }
+    .f label { display: block; font-size: .86rem; font-weight: 500; color: var(--ink-2); margin: 1rem 0 .35rem; }
+    .f label:first-of-type { margin-top: 0; }
+    .f input, .f select, .f textarea { width: 100%; padding: .75rem .85rem; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--linen); color: var(--ink); font: inherit; }
+    .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--ochre); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ochre) 30%, transparent); }
+    .f textarea { min-height: 6.5rem; resize: vertical; }
+    .f .btn { margin-top: 1.3rem; }
+    .f .note { font-size: .84rem; color: var(--ink-3); margin: .9rem 0 0; }
+    .f .ok { color: var(--teal); } .f .err { color: var(--madder); }
+
+    dl.faq { max-width: 50rem; margin: 0; }
+    .faq dt { font: 500 1.25rem Fraunces, serif; margin-top: 2rem; }
+    .faq dd { margin: .5rem 0 0; color: var(--ink-2); }
+
+    footer.foot { border-top: 1px solid var(--rule); padding: 2rem 0 2.6rem; font-size: .86rem; color: var(--ink-3); }
+    footer.foot p { margin: .25rem 0; }
+    footer.foot a { color: var(--ink-2); }
+      /* guide */
+    .guide { max-width: 46rem; }
+    .guide h2 { font-size: clamp(1.45rem, 3vw, 1.75rem); line-height: 1.25; margin: 2.8rem 0 .6rem; }
+    .guide h2 .n { color: var(--madder); margin-right: .4rem; }
+    .guide p, .guide li { color: var(--ink-2); font-size: 1.04rem; line-height: 1.7; }
+    .guide li { margin: .35rem 0; }
+    .guide strong { color: var(--ink); }
+    .example { background: var(--card); border: 1px solid var(--rule); border-left: 5px solid var(--teal); border-radius: 12px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+    .example p { margin: .3rem 0; font-size: .98rem; }
+    .example .lbl { font: 600 .74rem/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+    .check { list-style: none; padding: 0; }
+    .check li { padding-left: 1.8rem; position: relative; }
+    .check li::before { content: "☐"; position: absolute; left: 0; color: var(--madder); }
+    .toc { columns: 2 16rem; margin: 1rem 0 0; padding-left: 1.2rem; }
+    .toc a { color: var(--ink-2); }
+      .nav a { white-space: nowrap; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap">
+    <a href="../" class="mark" aria-label="Threadfall, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--card)" stroke="var(--rule)"/><path d="M9 5v22M16 5v22M23 5v22" stroke="var(--indigo)" stroke-width="3.4" stroke-linecap="round"/><path d="M5 12h22" stroke="var(--madder)" stroke-width="3.4" stroke-linecap="round"/><path d="M5 20h22" stroke="var(--ochre)" stroke-width="3.4" stroke-linecap="round"/><path d="M16 9.6v4.8M9 17.6v4.8M23 17.6v4.8" stroke="var(--indigo)" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span><b>Threadfall</b> <small>by Thomas Bierly</small></span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="../#how">How it works</a>
+      <a href="../#students">Students</a>
+      <a href="../#teams">Teaching teams</a>
+      <a href="../#learning">Learning design</a>
+      <a href="../#faq">Questions</a>
+      <a href="../demo/">Demo</a>
+    </nav>
+    <a href="../#pilot" class="btn">Register interest</a>
+  </div>
+</header>
+<main id="main">
+  <section class="s" aria-labelledby="g-h">
+    <div class="wrap">
+      <p class="over" style="--c: var(--teal)">A guide for teaching staff</p>
+      <h1 id="g-h" style="font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.12; margin: .2rem 0 1rem; max-width: 22ch;">Designing a simulation that plays differently for every team</h1>
+      <div class="guide">
+        <p>Threadfall turns a story you plan on a timeline into a semester-long simulation. This guide covers the design choices that make it work as teaching: learning that is tied to your outcomes, decisions students argue about, consequences they live with, and work that is unique to each team, which is what makes it secure to assess.</p>
+        <ol class="toc"><li><a href="#outcomes">Start from what students should learn</a></li><li><a href="#arc">Shape the semester as a story</a></li><li><a href="#decisions">Write decisions worth arguing about</a></li><li><a href="#consequences">Let consequences arrive later</a></li><li><a href="#divergence">Give every team a different story</a></li><li><a href="#activities">Make students use the theory</a></li><li><a href="#together">Combine individual and team work</a></li><li><a href="#reflection">Write reflection that can’t be written in advance</a></li><li><a href="#assessment">Assess the process, not just the product</a></li><li><a href="#checklist">A checklist before students start</a></li></ol>
+        <h2 id="outcomes"><span class="n">1.</span>Start from what students should learn</h2>
+<p>List each week’s topics and the theories or frameworks students meet, then design backwards from them. Every activity, framework board and reflection question in a week should give students a reason to <strong>use</strong> that week’s ideas, not just recall them. When you build with AI, Threadfall suggests plot points, decisions and activities for each week from this list, and you keep the ones that fit.</p>
+<p>A useful test for each week: if a student did everything asked of them, which learning outcome would they have shown, and where would a marker see it?</p><h2 id="arc"><span class="n">2.</span>Shape the semester as a story</h2>
+<p>A simulation works best with a clear arc: a situation students inherit, pressure that builds, one or two turning points, and an ending that depends on what they did. Keep the first week light enough that teams can form and learn the tools, and save the hardest trade-offs for the middle weeks, when students have context and something to lose.</p>
+<p>Give each week a title, an in-world date and place, an opening scene and a closing hook. Threadfall shows students where they are in the story and recaps what their team’s earlier choices led to at the start of each week.</p><h2 id="decisions"><span class="n">3.</span>Write decisions worth arguing about</h2>
+<p>A good decision has no option that is best on every count. Each choice should cost something, whether money, trust, time or a relationship, either now or later. If one option is obviously right, teams stop thinking and start guessing what the instructor wants.</p>
+<ul><li>Make some decisions <strong>team decisions</strong>, settled by vote, and ask every student for their own reasoning. The vote shows what the team did; the reasoning shows what each student understood.</li>
+<li>Keep the measures that options affect meaningful to the discipline, such as budget, community trust or staff morale, and hide some of them, so students have to infer how they are doing.</li>
+<li>Before students see it, Threadfall plays a thousand simulated teams through every path and shows you if one option always wins or every team ends up in the same place.</li></ul>
+<div class="example"><span class="lbl">In the demo</span><p>Week 1 asks how the team will start listening to the community. Holding town halls costs $300,000 and raises trust; commissioning a consultant’s report is cheaper but costs trust. Neither is simply correct, and each team has to defend its choice.</p></div><h2 id="consequences"><span class="n">4.</span>Let consequences arrive later</h2>
+<p>The most memorable learning comes when students meet the results of their own earlier thinking. Schedule some consequences to land weeks after the decision that caused them, and make some of them <strong>avoidable</strong>: if a team notices the warning signs and acts, the problem never arrives.</p>
+<div class="example"><span class="lbl">In the demo</span><p>Teams that commission the consultant’s report and never meet the fishers face a protest at the council meeting two weeks later. Teams that held the town halls don’t.</p></div><h2 id="divergence"><span class="n">5.</span>Give every team a different story</h2>
+<p>Divergence is what makes the simulation feel real, and it is also what makes the assessment secure. Threadfall gives you several ways to create it:</p>
+<ul><li><strong>Conditions.</strong> Any event can appear only when a condition about the team is true, such as trust below 40% or a particular choice made earlier.</li>
+<li><strong>Alternative events.</strong> Events can share a slot in a week, so teams on different paths receive different news at the same point in the story.</li>
+<li><strong>Information for one role.</strong> Some documents or messages reach only one role in each team, so teammates have to share what they know to decide well.</li>
+<li><strong>Characters with secrets.</strong> Describe what each character will say freely and what they keep back. Secrets come out only when students ask the right questions.</li>
+<li><strong>Endings.</strong> Several endings, each reached by a different combination of measures, show each team where its whole semester of decisions led.</li></ul>
+<div class="example"><span class="lbl">In the demo</span><p>The final ending depends on trust and budget together: one ending for teams that kept both, another for teams that lost the community, and a third for teams that stalled.</p></div><h2 id="activities"><span class="n">6.</span>Make students use the theory</h2>
+<p>Choose activities that make the week’s ideas necessary for doing well in the story.</p>
+<ul><li><strong>Sort and rank</strong> stakeholders, risks or options, including onto a 2×2 such as power–interest, with an expert answer and reasons revealed afterwards if you want.</li>
+<li><strong>Allocate</strong> a budget or effort across options.</li>
+<li><strong>Pick a shortlist</strong> where every option has a cost.</li>
+<li><strong>Adjust a model</strong> with sliders and live outputs, where no setting is best on every output.</li>
+<li><strong>Analyse a dataset</strong> with a chart and a question that the data can answer.</li>
+<li><strong>Forecast</strong> a measure with a confidence rating, and reveal the real value in a later week.</li>
+<li><strong>Work through a framework</strong> on a board, such as an empathy map after a conversation, five forces in a week on industry analysis, or a risk matrix before a big decision.</li></ul>
+<div class="example"><span class="lbl">In the demo</span><p>In week 1 students forecast where community trust will be by week 3, and see the answer then. In week 2 they build an empathy map of Marta, the fishing co-op’s spokesperson, citing what she actually said to them.</p></div><h2 id="together"><span class="n">7.</span>Combine individual and team work</h2>
+<p>Group work is fairer and richer when individual thinking comes first. A framework board can be individual or shared by the team, and a team board can let each member bring in notes from their own earlier board before the team agrees what matters. Every note on a team board shows who wrote it, and team decisions still record each student’s own reasoning, so individual contributions stay visible for marking.</p><h2 id="reflection"><span class="n">8.</span>Write reflection that can’t be written in advance</h2>
+<p>Ask students to apply the week’s ideas to what happened to <strong>their</strong> team, not to define them. Reflection questions can change with a team’s path, for example asking teams that faced the protest how they would rebuild trust, and teams that avoided it what kept it from happening. Set a minimum length so answers have room for evidence.</p><h2 id="assessment"><span class="n">9.</span>Assess the process, not just the product</h2>
+<p>Work is marked week by week against your rubric, together with the reflection. AI can suggest a mark and feedback, but only a tutor’s confirmation makes it count. Weeks never lock, so a student who falls behind can catch up for partial credit under the late policy you choose.</p>
+<ul><li>Keep other teams’ options and results hidden until the week’s due date, so answers can’t be passed between teams.</li>
+<li>Use the class dashboard and each team’s story so far to see who contributed what, and where a team is stuck.</li></ul><h2 id="checklist"><span class="n">10.</span>A checklist before students start</h2>
+<ul class="check">
+<li>Every week names its learning outcomes, and each activity serves at least one of them.</li>
+<li>No decision has an option that is best on every count, and the balance check shows teams ending in different places.</li>
+<li>At least two consequences arrive weeks after the decision that caused them, and at least one can be avoided.</li>
+<li>Teams on different paths receive different events in some weeks.</li>
+<li>Some information reaches only one role, and characters keep something back.</li>
+<li>Framework boards draw on evidence from the story, and team boards start from individual thinking.</li>
+<li>Reflection questions refer to what happened to the team, and some change with the path.</li>
+<li>Other teams’ paths stay hidden until each week’s due date.</li>
+<li>You have played the first two weeks yourself as a student.</li>
+</ul>
+<p style="margin-top:2.4rem"><a href="../demo/" class="btn">Play the student demo →</a> &nbsp; <a href="../#pilot">Register interest in a pilot</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Threadfall is made by <a href="/">Thomas Bierly</a>, Melbourne, Victoria, Australia. It grew out of <a href="/projects/#meridian">Operation Meridian</a>. · <a href="mailto:hello@thomasbierly.com">hello@thomasbierly.com</a></p>
+    <p>&copy; 2026 Thomas Bierly.</p>
+  </div>
+</footer>
+</body>
+</html>
