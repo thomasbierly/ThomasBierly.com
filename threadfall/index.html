@@ -132,6 +132,12 @@
     @media (max-width: 420px) { .loop { grid-template-columns: 1fr; } }
     .secure { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
     .more { margin-top: 2rem; font-size: 1.02rem; }
+    .tutor-detail { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); margin-top: 2.6rem; }
+    .tutor-detail h3 { font-size: 1.35rem; margin: 0 0 .6rem; }
+    .ticks { list-style: none; padding: 0; margin: 0; }
+    .ticks li { position: relative; padding-left: 1.5rem; margin: 0 0 .8rem; color: var(--ink-2); line-height: 1.6; }
+    .ticks li::before { content: ""; position: absolute; left: 0; top: .62em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--ochre); }
+    .ticks strong { color: var(--ink); }
     /* student comments */
     .stats { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0 0 2.4rem; }
     .stat b { display: block; font: 500 clamp(2.6rem, 6vw, 3.4rem)/1 Fraunces, Georgia, serif; color: var(--madder); }
@@ -351,6 +357,28 @@
           <figcaption>The class dashboard, filtered to a tutor’s own tutorial.</figcaption></figure>
         <figure class="piece" style="--c: var(--plum)"><img src="img/story.webp" width="2200" height="2026" loading="lazy" alt="A team's story so far: a briefing area, the decision the team is weighing with votes and who hasn't voted, the week-by-week history, where the team stands, what it might be stuck on, and members' status.">
           <figcaption>One team’s story so far, with an optional AI briefing drawn only from these facts.</figcaption></figure>
+      </div>
+      <div class="tutor-detail">
+        <div>
+          <h3>What tutors see</h3>
+          <ul class="ticks">
+            <li><strong>Teams that need attention, first.</strong> The dashboard puts a team at the top when its vote is deadlocked or split, few members have voted close to the deadline, nobody has opened the week, or someone is falling behind or hasn’t been active for a week.</li>
+            <li><strong>Each team’s story so far.</strong> What the team decided and why, which consequences hit and which it avoided, and where its measures stand, including the ones students can’t see.</li>
+            <li><strong>What is coming that students don’t know about.</strong> Consequences already on their way to a team, so a tutor can tell when a hint, or silence, would teach more.</li>
+            <li><strong>How far the paths have spread.</strong> How many different paths the class has taken, how widely the measures vary, and which endings teams are heading for.</li>
+            <li><strong>Each student’s week.</strong> Their work, reasoning and reflection against the rubric, with every note on a team board showing who wrote it.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How tutors use it</h3>
+          <ul class="ticks">
+            <li><strong>Check in where it matters.</strong> Start a tutorial with the teams the dashboard flags, rather than going around every table.</li>
+            <li><strong>Unblock a stuck team.</strong> Talk a deadlocked team through its options. If the due date passes without agreement, an instructor can settle the decision, and the override is recorded.</li>
+            <li><strong>Debrief from real stories.</strong> Ask a team to explain a decision to the class, then show how another team’s different choice played out, so students compare paths rather than right answers.</li>
+            <li><strong>Ask, don’t tell.</strong> Knowing what is about to land, a tutor can ask the question that makes a team notice the warning signs, without giving the game away.</li>
+            <li><strong>Look after individuals.</strong> Give a student an extension for a week, follow up with someone who has gone quiet, and mark each week with feedback while it still matters.</li>
+          </ul>
+        </div>
       </div>
       <div class="cards" style="margin-top:2.5rem">
         <div class="card" style="--c: var(--teal)"><h3>Marking help, tutor decides</h3><p>AI can suggest a mark and feedback against your rubric. It only counts once a tutor confirms it.</p></div>
